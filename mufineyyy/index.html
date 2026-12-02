@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#FFFAF5" />
+    <meta
+      name="description"
+      content="A private little birthday world made with love, memories, wishes, and every feeling I have for you."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Happy Birthday, achuu kuttyy" />
+    <meta
+      property="og:description"
+      content="A little corner of the internet made just for you."
+    />
+    <meta property="og:image" content="assets/images/you-and-me.jpeg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Happy Birthday, achuu kuttyy ♡</title>
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/tailwind.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script
+      src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+      defer
+    ></script>
+  </head>
+  <body class="is-locked">
+    <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+    <div class="scroll-progress" aria-hidden="true">
+      <span id="scrollProgress"></span>
+    </div>
+
+    <div
+      class="welcome"
+      id="welcome"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="welcomeTitle"
+    >
+      <div class="welcome-orb welcome-orb-one" aria-hidden="true"></div>
+      <div class="welcome-orb welcome-orb-two" aria-hidden="true"></div>
+      <div class="welcome-sparkles" aria-hidden="true">
+        <span>✦</span><span>♡</span><span>✧</span><span>♡</span>
+      </div>
+
+      <div class="welcome-card">
+        <div class="welcome-envelope" aria-hidden="true">
+          <span class="welcome-envelope-flap"></span>
+          <span class="welcome-envelope-heart">♥</span>
+        </div>
+        <p class="eyebrow">
+          For <span data-field="girlfriendName">achuu kuttyy</span>
+        </p>
+        <h1 id="welcomeTitle">
+          I made something
+          <span class="script-accent">special</span>, just for you.
+        </h1>
+        <p class="welcome-copy">
+          A tiny world of memories, wishes, and all the things I feel for you
+          but do not always know how to say diii mmaa.
+        </p>
+        <button
+          class="primary-button welcome-button"
+          id="openSurprise"
+          type="button"
+        >
+          Open Your Surprise
+          <span class="welcome-heart" aria-hidden="true">♡</span>
+        </button>
+        <p class="welcome-hint">
+          <span class="icon-inline" aria-hidden="true">
+            <i data-lucide="music-2" data-fallback="♪"></i>
+          </span>
+          best with the sound on
+        </p>
+      </div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <a class="brand" href="#hero" aria-label="Back to the beginning">
+          <span class="brand-heart" aria-hidden="true">♥</span>
+          <span class="brand-copy">
+            for
+            <span class="brand-name" data-field="girlfriendName"
+              >achuu kuttyy</span
+            >
+          </span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="siteNav"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="siteNav" aria-label="Our little world">
+          <a href="#memories" class="nav-link">Memories</a>
+          <a href="#story" class="nav-link">Our Story</a>
+          <a href="#reasons" class="nav-link">Reasons</a>
+          <a href="#cake" class="nav-link">Wish</a>
+          <a href="#letter" class="nav-link">Letter</a>
+          <a href="#surprises" class="nav-link">Surprises</a>
+        </nav>
+
+        <button
+          class="music-toggle"
+          id="globalMusicToggle"
+          type="button"
+          aria-label="Play music"
+          aria-pressed="false"
+        >
+          <span class="music-icon music-icon-on" aria-hidden="true">
+            <i data-lucide="music-2" data-fallback="♪"></i>
+          </span>
+          <span class="music-icon music-icon-off" aria-hidden="true">
+            <i data-lucide="volume-x" data-fallback="♩"></i>
+          </span>
+          <span class="music-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section class="hero" id="hero" aria-labelledby="heroTitle">
+        <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+        <div class="hero-sparkles" aria-hidden="true">
+          <span>✦</span><span>✧</span><span>♡</span><span>✦</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy" data-reveal>
+            <p class="eyebrow">
+              <span class="eyebrow-line" aria-hidden="true"></span>
+              A little world made just for you
+            </p>
+            <h1 id="heroTitle">
+              <span class="hero-greeting"
+                >Happy Birthday,
+                <span data-field="girlfriendNickname">achuu kuttyy</span>!</span
+              >
+              <span class="hero-name script-accent" data-field="girlfriendName"
+                >achuu kuttyy</span
+              >
+            </h1>
+            <p class="hero-message" data-field="hero.message">
+              Today is all about the girl who makes my world softer, brighter,
+              and infinitely more beautiful. A girl who healed me with her
+              kindness and cuteness. my potatooooo
+            </p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#memories">
+                Walk through our memories
+                <span aria-hidden="true">♡</span>
+              </a>
+              <button class="text-button" id="heroLetterButton" type="button">
+                Read my letter
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p class="hero-note" data-field="hero.note">
+              medhuva scroll pannugoo. I made every little piece of this with
+              you in mind dii chothuu.
+            </p>
+          </div>
+
+          <div class="hero-photo-wrap" data-reveal>
+            <div class="hero-photo-frame">
+              <span
+                class="photo-tape photo-tape-left"
+                aria-hidden="true"
+              ></span>
+              <span
+                class="photo-tape photo-tape-right"
+                aria-hidden="true"
+              ></span>
+              <img
+                id="heroPhoto"
+                src="assets/images/you-and-me.jpeg"
+                alt="Muffin and Vennaa together"
+                width="600"
+                height="1332"
+                fetchpriority="high"
+              />
+              <span class="photo-placeholder" id="heroPhotoBadge" hidden
+                >Add your photo</span
+              >
+              <span class="photo-sticker" aria-hidden="true">♡</span>
+            </div>
+            <p class="hero-photo-caption">
+              MUFFIN + VENNAA + every little moment
+            </p>
+            <div class="floating-heart floating-heart-one" aria-hidden="true">
+              ♡
+            </div>
+            <div class="floating-heart floating-heart-two" aria-hidden="true">
+              ♥
+            </div>
+          </div>
+        </div>
+
+        <a
+          class="scroll-cue"
+          href="#memories"
+          aria-label="Scroll to our memories"
+        >
+          <span>scroll for our story</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+        </a>
+      </section>
+
+      <section
+        class="section memories-section"
+        id="memories"
+        aria-labelledby="memoriesTitle"
+      >
+        <div class="section-heading" data-reveal>
+          <p class="section-kicker">A walk down memory lane</p>
+          <h2 id="memoriesTitle">Our little <em>memories.</em></h2>
+          <p>
+            NAMMALODA UNFORGETTABLE PAST MOMENTS DII MAA. Tap a photo to hold it
+            a little closer.
+          </p>
+        </div>
+        <div class="memory-grid" id="memoryGrid" data-reveal></div>
+      </section>
+
+      <section
+        class="section story-section"
+        id="story"
+        aria-labelledby="storyTitle"
+      >
+        <div class="section-heading" data-reveal>
+          <p class="section-kicker">From then to forever</p>
+          <h2 id="storyTitle">Our love <em>story.</em></h2>
+          <p>Every little moment that led me here, to you, to us.</p>
+        </div>
+        <div class="timeline" id="timeline" data-reveal></div>
+      </section>
+
+      <section
+        class="section reasons-section"
+        id="reasons"
+        aria-labelledby="reasonsTitle"
+      >
+        <div class="section-heading" data-reveal>
+          <p class="section-kicker">Seven of a thousand</p>
+          <h2 id="reasonsTitle">Reasons I <em>love you.</em></h2>
+          <p>Tap each little card. There is something waiting underneath.</p>
+        </div>
+        <div class="reasons-grid" id="reasonsGrid" data-reveal></div>
+      </section>
+
+      <section
+        class="section cake-section"
+        id="cake"
+        aria-labelledby="cakeTitle"
+      >
+        <div class="cake-panel" data-reveal>
+          <div class="cake-copy">
+            <p class="section-kicker">Make a wish</p>
+            <h2 id="cakeTitle">Close your eyes and make a <em>wish.</em></h2>
+            <p>
+              A whole year of you deserves a proper celebration. Take a breath,
+              think of something wonderful, and let the candles carry it away.
+            </p>
+            <button class="primary-button" id="blowCandles" type="button">
+              Blow Out the Candles
+              <span aria-hidden="true">✦</span>
+            </button>
+            <p class="cake-wish" id="cakeWish" aria-live="polite" hidden></p>
+          </div>
+
+          <div class="cake-stage" aria-hidden="true">
+            <div class="cake-sparkles">
+              <span>✦</span><span>♡</span><span>✧</span><span>✦</span>
+            </div>
+            <div class="birthday-cake" id="birthdayCake">
+              <div class="cake-candles">
+                <span class="cake-candle"
+                  ><span class="cake-flame"></span
+                ></span>
+                <span class="cake-candle"
+                  ><span class="cake-flame"></span
+                ></span>
+                <span class="cake-candle"
+                  ><span class="cake-flame"></span
+                ></span>
+                <span class="cake-candle"
+                  ><span class="cake-flame"></span
+                ></span>
+                <span class="cake-candle"
+                  ><span class="cake-flame"></span
+                ></span>
+              </div>
+              <div class="cake-tier cake-tier-top"></div>
+              <div class="cake-tier cake-tier-middle"></div>
+              <div class="cake-tier cake-tier-bottom"></div>
+              <div class="cake-plate"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section letter-section"
+        id="letter"
+        aria-labelledby="letterTitle"
+      >
+        <div class="section-heading" data-reveal>
+          <p class="section-kicker">Written just for you</p>
+          <h2 id="letterTitle">A letter from my <em>heart.</em></h2>
+          <p>Some things feel too big to say out loud. So I wrote them down.</p>
+        </div>
+
+        <div class="letter-stage" id="letterStage" data-reveal>
+          <button
+            class="envelope"
+            id="openLetter"
+            type="button"
+            aria-label="Open my letter"
+          >
+            <span class="envelope-paper" aria-hidden="true"></span>
+            <span class="envelope-back" aria-hidden="true"></span>
+            <span class="envelope-front" aria-hidden="true"></span>
+            <span class="envelope-flap" aria-hidden="true"></span>
+            <span class="envelope-seal" aria-hidden="true">♥</span>
+            <span class="envelope-label">
+              <span data-field="letterIntro"
+                >Something I've always wanted to tell you...</span
+              >
+              <span class="envelope-open-hint">tap to open</span>
+            </span>
+          </button>
+
+          <article class="letter-paper" id="letterPaper">
+            <div class="letter-paper-inner">
+              <p class="letter-date">For you, always</p>
+              <h3>
+                My dearest
+                <span class="script-accent" data-field="girlfriendName"
+                  >achuu kuttyy</span
+                >,
+              </h3>
+              <div class="letter-body" id="letterBody"></div>
+              <p class="letter-signoff">
+                <span data-field="letterSignoff">your dearest</span><br />
+                <span class="letter-signature" data-field="boyfriendName"
+                  >vennaaaa...</span
+                >
+              </p>
+              <span class="letter-pressed-flower" aria-hidden="true">♡</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="section surprises-section"
+        id="surprises"
+        aria-labelledby="surprisesTitle"
+      >
+        <div class="section-heading" data-reveal>
+          <p class="section-kicker">A few tiny gifts</p>
+          <h2 id="surprisesTitle">Little <em>surprises.</em></h2>
+          <p>Open each one whenever you need a little extra love today.</p>
+        </div>
+        <div class="surprises-grid" id="surprisesGrid" data-reveal></div>
+      </section>
+
+      <section
+        class="section time-section"
+        id="time"
+        aria-labelledby="timeTitle"
+      >
+        <div class="time-card" data-reveal>
+          <p class="section-kicker">Since the day my world changed</p>
+          <h2 id="timeTitle">Every Second With You Is <em>Special.</em></h2>
+          <p class="time-intro">
+            And these are only the ones we have counted so far.
+          </p>
+          <div class="time-grid" aria-live="polite">
+            <div class="time-unit">
+              <strong id="timeDays">000</strong>
+              <span>days</span>
+            </div>
+            <div class="time-unit">
+              <strong id="timeHours">00</strong>
+              <span>hours</span>
+            </div>
+            <div class="time-unit">
+              <strong id="timeMinutes">00</strong>
+              <span>minutes</span>
+            </div>
+            <div class="time-unit">
+              <strong id="timeSeconds">00</strong>
+              <span>seconds</span>
+            </div>
+          </div>
+          <p class="time-note">and every single one has been worth it.</p>
+        </div>
+      </section>
+
+      <section class="finale" id="finale" aria-labelledby="finaleTitle">
+        <div class="finale-glow" aria-hidden="true"></div>
+        <div class="finale-hearts" aria-hidden="true">
+          <span>♡</span><span>♥</span><span>♡</span><span>♥</span><span>♡</span>
+        </div>
+        <div class="finale-inner" data-reveal>
+          <p class="section-kicker">Before you go</p>
+          <h2 id="finaleTitle">
+            One last thing,
+            <span class="script-accent" data-field="girlfriendName"
+              >achuu kuttyy</span
+            >.
+          </h2>
+          <p class="finale-intro" data-field="finale.intro">
+            There is one more thing I need you to know.
+          </p>
+          <button
+            class="primary-button finale-button"
+            id="revealFinale"
+            type="button"
+          >
+            <span data-field="finale.button">One Last Surprise ♡</span>
+          </button>
+          <div class="final-message" id="finalMessage" aria-live="polite">
+            <span class="final-message-heart" aria-hidden="true">♥</span>
+            <p id="finalMessageText"></p>
+            <p class="final-signature" data-field="finalSignature">
+              Made with endless love, just for you ♡
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        for <span data-field="girlfriendName">achuu kuttyy</span>, always
+        <span aria-hidden="true">♡</span>
+      </p>
+    </footer>
+
+    <button
+      class="back-to-top"
+      id="backToTop"
+      type="button"
+      aria-label="Back to top"
+    >
+      <span aria-hidden="true">↑</span>
+    </button>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Photo preview">
+      <button
+        class="lightbox-close"
+        id="lightboxClose"
+        type="button"
+        aria-label="Close photo"
+      >
+        <i data-lucide="x" data-fallback="✕"></i>
+      </button>
+      <div class="lightbox-photo">
+        <img id="lightboxImage" src="assets/images/memory-1.svg" alt="" />
+      </div>
+      <p id="lightboxCaption"></p>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <audio id="audioPlayer" preload="none"></audio>
+
+    <script src="js/config.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

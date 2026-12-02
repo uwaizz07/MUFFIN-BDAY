@@ -1,0 +1,14 @@
+{
+  "name": "mufineyyy-birthday",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A romantic, personalised birthday surprise website built with HTML, Tailwind CSS, custom CSS and vanilla JavaScript.",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./css/tailwind.css --minify",
+    "dev": "tailwindcss -i ./src/input.css -o ./css/tailwind.css --watch",
+    "serve": "python -m http.server 8080"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
