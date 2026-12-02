@@ -9,6 +9,6 @@
     "serve": "python -m http.server 8080"
   },
   "devDependencies": {
-    "tailwindcss": "^3.4.17"
+    "tailwindcss": "^3.4.19"
   }
 }
